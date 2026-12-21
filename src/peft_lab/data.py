@@ -6,8 +6,10 @@ from collections import defaultdict
 def normalize(text):
     return " ".join(str(text).split()).casefold()
 
-def split_rows(rows, seed=42):
+def split_rows(rows, seed=42, limit_per_label=None):
     """Keep identical normalized queries together; reject conflicting labels."""
+    if limit_per_label is not None and (isinstance(limit_per_label, bool) or not isinstance(limit_per_label, int) or limit_per_label < 1):
+        raise ValueError('limit_per_label must be a positive integer or null')
     groups = {}
     for row in rows:
         if row["instruction"] is None or row["category"] is None:
@@ -38,6 +40,8 @@ def split_rows(rows, seed=42):
             raise ValueError("Too few groups for train/validation/test")
         partitions = {"test": items[:n_test], "validation": items[n_test:n_test+n_val], "train": items[n_test+n_val:]}
         for split, entries in partitions.items():
+            if limit_per_label is not None:
+                entries = entries[:limit_per_label]
             for key, examples in entries:
                 result[split].extend(examples)
                 manifest[hashlib.sha256(key.encode("utf-8")).hexdigest()] = split

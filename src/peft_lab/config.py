@@ -5,6 +5,8 @@ import yaml
 DEFAULTS = {"dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset", "dataset_revision": "main", "model_revision": "main", "seed": 42, "max_length": 256, "learning_rate": 0.0002, "epochs": 3, "batch_size": 2, "gradient_accumulation": 8, "weight_decay": 0.01, "warmup_ratio": 0.06, "precision": "bf16", "rank": 16, "alpha": 32, "dropout": 0.05, "bottleneck": 64, "target_modules": ["q_proj", "v_proj"], "output_root": "runs"}
 ALLOWED = set(DEFAULTS) | {"model", "method", "name"}
 
+ALLOWED.add('limit_per_label')
+
 def validate(raw):
     if not isinstance(raw, dict):
         raise ValueError("Configuration must be a mapping")
@@ -27,6 +29,9 @@ def validate(raw):
         raise ValueError("Invalid optimizer or dropout settings")
     if not isinstance(cfg["seed"], int) or not isinstance(cfg["target_modules"], list) or not cfg["target_modules"]:
         raise ValueError("Invalid seed or target modules")
+    limit = cfg.get('limit_per_label')
+    if limit is not None and (isinstance(limit, bool) or not isinstance(limit, int) or limit < 1):
+        raise ValueError('limit_per_label must be a positive integer or null')
     return cfg
 
 def load_config(path):

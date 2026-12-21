@@ -48,7 +48,7 @@ def execute(cfg, out):
     if cfg["precision"] == "fp16" and not torch.cuda.is_available():
         raise RuntimeError("fp16 requires CUDA; choose fp32 for CPU")
     raw = load_dataset(cfg["dataset"], revision=cfg["dataset_revision"], split="train")
-    splits, manifest = split_rows(raw, cfg["seed"])
+    splits, manifest = split_rows(raw, cfg["seed"], cfg.get('limit_per_label'))
     labels = sorted({r["label"] for r in splits["train"]})
     if len(labels) < 2:
         raise ValueError("At least two categories are required")

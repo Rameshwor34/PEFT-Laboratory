@@ -5,7 +5,7 @@
 
 Support-query routing experiments comparing full fine-tuning, LoRA, QLoRA and residual bottleneck adapters on Qwen2.5-0.5B and 1.5B. The suite sweeps ranks 4, 8, 16, 32 and 64 for both low-rank methods.
 
-**Status: research prototype.** Python syntax and nine dependency-free split/config tests passed locally. Training, CUDA, quantization and checkpoint reload were not validated here. No accuracy, time or VRAM results are claimed. Run a smoke experiment and review before relying on this code.
+**Status: research prototype.** Python syntax and eleven dependency-free split/config tests passed locally. Training, CUDA, quantization and checkpoint reload were not validated here. No accuracy, time or VRAM results are claimed. Run a smoke experiment and review before relying on this code.
 
 ## Design
 
@@ -29,7 +29,7 @@ Python 3.10+ is required. Create an isolated environment, then install an offici
     peft-lab collect runs comparison.csv
     python -m peft_lab.predict runs/<run-id> "Where is my order?"
 
-The smoke config uses one epoch on the full dataset. QLoRA requires a supported CUDA device and bitsandbytes build. BF16 needs hardware support; use fp32 on CPU or fp16 on supported CUDA. Full fine-tuning and 1.5B arms may exceed 8 GB. Reduce microbatch/length or use larger hardware, recording all deviations. A suite is expensive; inspect the dry run first.
+The smoke config uses one epoch and at most four normalized query groups per category in each split, selected after splitting. Duplicate rows within a selected group stay together. This is a functional check, not a benchmark; omit limit_per_label for full-dataset experiments. QLoRA requires a supported CUDA device and bitsandbytes build. BF16 needs hardware support; use fp32 on CPU or fp16 on supported CUDA. Full fine-tuning and 1.5B arms may exceed 8 GB. Reduce microbatch/length or use larger hardware, recording all deviations. A suite is expensive; inspect the dry run first.
 
 ## Outputs and interpretation
 

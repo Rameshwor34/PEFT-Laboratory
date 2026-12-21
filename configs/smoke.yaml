@@ -6,3 +6,5 @@ epochs: 1
 batch_size: 1
 gradient_accumulation: 4
 precision: bf16
+
+limit_per_label: 4
