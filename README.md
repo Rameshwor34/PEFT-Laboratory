@@ -73,3 +73,7 @@ Compare runs only when data split, model revision, precision and training condit
 GitHub Actions runs dependency-free split and configuration tests on Python 3.10-3.12, compiles Python sources, and checks the dashboard JavaScript syntax. These checks do not train a model or validate GPU and checkpoint behavior.
 
 For the proposed design, measurement definitions and interpretation limits, see [Research protocol](docs/research-protocol.md).
+
+## Static showcase
+
+Open `index.html` locally, or serve this repository root with any static host. For GitHub Pages, select the `main` branch and `/ (root)` in Settings > Pages; no build step, secrets, or backend are required. The research desk at `dashboard/index.html` reads a chosen CSV in the browser and does not upload it. The rank explorer is an analytic illustration for one square projection, not an empirical result or VRAM estimate. Only publish measured artifacts after validating their provenance.
