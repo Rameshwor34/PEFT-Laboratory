@@ -1,5 +1,7 @@
 # A2 PEFT Laboratory
 
+[**Open website**](https://rameshwor34.github.io/PEFT-Laboratory/)
+
 ![Experimental workflow: data, adaptation and measurement](assets/workflow.svg)
 
 
