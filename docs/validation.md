@@ -9,6 +9,12 @@
 
 - A rank-4 QLoRA bf16 smoke on the same small split also completed training, evaluation, save and one reload prediction using bitsandbytes 0.51.0. This does not establish checkpoint parity or method quality.
 
+## Additional operational checks (2026-12-21)
+
+- Tiny full and bottleneck-adapter runs used a local copy of Qwen2.5-0.5B revision `060db6499f32faf8b98477b0a26969ef7d8b9987`, one epoch, bf16 CUDA and a per-label cap of four. The run artifacts were temporary, not published results.
+- On reloading each checkpoint offline, the reconstructed dataset and split fingerprints matched its recorded values, and the confusion matrix over 50 test rows matched the saved matrix. Aggregate equality is not per-example prediction or logit parity, and these small runs do not compare method quality.
+- For those 50 rows, the full-run saved tokenizer and original local tokenizer yielded identical truncated input IDs. Loading the saved tokenizer emitted a Transformers regex warning; behavior beyond these rows was not established.
+
 ## Remaining validation
 
 - Pin model and dataset revisions; compare paired complete splits across methods and seeds. Record failures and hardware conditions.

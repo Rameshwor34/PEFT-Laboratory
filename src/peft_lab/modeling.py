@@ -34,7 +34,7 @@ def attach_adapters(model, bottleneck):
 
 def build_model(cfg, tokenizer, labels):
     quant = None
-    kwargs = {}
+    kwargs = {"torch_dtype": torch.bfloat16} if cfg.get("bf16_sgd") else {}
     if cfg["method"] == "qlora":
         if not torch.cuda.is_available():
             raise RuntimeError("QLoRA requires a supported CUDA GPU and bitsandbytes")

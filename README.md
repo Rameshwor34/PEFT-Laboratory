@@ -7,7 +7,22 @@
 
 Support-query routing experiments comparing full fine-tuning, LoRA, QLoRA and residual bottleneck adapters on Qwen2.5-0.5B and 1.5B. The suite sweeps ranks 4, 8, 16, 32 and 64 for both low-rank methods.
 
-**Status: research prototype.** Twelve dependency-free tests passed locally. One tiny Qwen2.5-0.5B rank-4 LoRA bf16 CUDA smoke completed (51 train, 49 validation, 50 test rows). This checks a single path, not comparative performance. A saved adapter was reloaded for one prediction. A tiny rank-4 QLoRA smoke and one reload prediction also completed on the same subset. Full and adapter arms remain unvalidated. No accuracy, time or VRAM results are claimed. Run a smoke experiment and review before relying on this code.
+[Pilot results](docs/pilot.csv) cover 12 Qwen2.5-0.5B configurations. One epoch, one seed and 50 test examples only. The 24-configuration full-data study, including 1.5B, remains open.
+
+[The separate 1.5B configuration](configs/pilot-large.yaml) uses BF16 parameters, gradient checkpointing and SGD at 0.002 for full tuning to reduce optimizer memory. This opt-in setting changes training dynamics. The 0.5B pilot uses the original full-tuning optimizer. Cross-size full-tuning comparisons would be confounded. Use a separate empty output root for each suite.
+
+## Reproduce the diagnostic
+
+Install the training dependencies below. Start with an empty runs directory.
+
+~~~sh
+python -m peft_lab.cli suite configs/pilot.yaml
+python -m peft_lab.verify configs/pilot.yaml runs comparison.csv
+~~~
+
+The verifier checks completion, one result per configuration, split and label agreement, and finite training measurements. The saved CSV has a rank default of 16 for full tuning and adapters. Ignore rank for these two methods. The per-label limit applies to normalized query groups in each split, yielding 51 training, 49 validation and 50 test rows across 11 categories. The split fingerprint is in every row.
+
+The run used the dataset and model revisions in [pilot.yaml](configs/pilot.yaml), a local model file with SHA-256 88c142557820ccad55bb59756bfcfcf891de9cc6202816bd346445188a0ed342, Python 3.12.10, PyTorch 2.11.0+cu128, Transformers 4.57.6 and PEFT 0.22.0 on Windows. Times include epoch validation and exclude setup and test. Allocated and reserved bytes refer to the PyTorch CUDA allocator and can exceed physical VRAM on this system. Small test counts and different training rates preclude general method rankings.
 
 See [validation record](docs/validation.md) for scope and remaining checks.
 

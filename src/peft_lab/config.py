@@ -5,7 +5,7 @@ import yaml
 DEFAULTS = {"dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset", "dataset_revision": "main", "model_revision": "main", "seed": 42, "max_length": 256, "learning_rate": 0.0002, "epochs": 3, "batch_size": 2, "gradient_accumulation": 8, "weight_decay": 0.01, "warmup_ratio": 0.06, "precision": "bf16", "rank": 16, "alpha": 32, "dropout": 0.05, "bottleneck": 64, "target_modules": ["q_proj", "v_proj"], "output_root": "runs"}
 ALLOWED = set(DEFAULTS) | {"model", "method", "name"}
 
-ALLOWED.update({'limit_per_label', 'model_source'})
+ALLOWED.update({'limit_per_label', 'model_source', 'bf16_sgd'})
 
 def validate(raw):
     if not isinstance(raw, dict):
@@ -32,6 +32,9 @@ def validate(raw):
         raise ValueError("Invalid optimizer or dropout settings")
     if not isinstance(cfg["seed"], int) or not isinstance(cfg["target_modules"], list) or not cfg["target_modules"]:
         raise ValueError("Invalid seed or target modules")
+    if "bf16_sgd" in cfg and (type(cfg["bf16_sgd"]) is not bool or
+                              cfg["method"] != "full" or cfg["precision"] != "bf16"):
+        raise ValueError("bf16_sgd is a boolean option for full bf16 tuning only")
     limit = cfg.get('limit_per_label')
     if limit is not None and (isinstance(limit, bool) or not isinstance(limit, int) or limit < 1):
         raise ValueError('limit_per_label must be a positive integer or null')

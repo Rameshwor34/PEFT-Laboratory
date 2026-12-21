@@ -70,7 +70,8 @@ def execute(cfg, out):
     setup = time.perf_counter()
     model = build_model(cfg, tok, labels)
     params = counts(model)
-    args = TrainingArguments(output_dir=str(out / "trainer"), num_train_epochs=cfg["epochs"], per_device_train_batch_size=cfg["batch_size"], per_device_eval_batch_size=cfg["batch_size"], gradient_accumulation_steps=cfg["gradient_accumulation"], learning_rate=cfg["learning_rate"], weight_decay=cfg["weight_decay"], warmup_ratio=cfg["warmup_ratio"], bf16=cfg["precision"] == "bf16", fp16=cfg["precision"] == "fp16", eval_strategy="epoch", save_strategy="no", logging_strategy="steps", logging_steps=50, report_to="none", seed=cfg["seed"], data_seed=cfg["seed"], dataloader_num_workers=0)
+    options = {"optim": "sgd", "gradient_checkpointing": True} if cfg.get("bf16_sgd") else {}
+    args = TrainingArguments(**options, output_dir=str(out / "trainer"), num_train_epochs=cfg["epochs"], per_device_train_batch_size=cfg["batch_size"], per_device_eval_batch_size=cfg["batch_size"], gradient_accumulation_steps=cfg["gradient_accumulation"], learning_rate=cfg["learning_rate"], weight_decay=cfg["weight_decay"], warmup_ratio=cfg["warmup_ratio"], bf16=cfg["precision"] == "bf16", fp16=cfg["precision"] == "fp16", eval_strategy="epoch", save_strategy="no", logging_strategy="steps", logging_steps=50, report_to="none", seed=cfg["seed"], data_seed=cfg["seed"], dataloader_num_workers=0)
     trainer = Trainer(model=model, args=args, train_dataset=ds["train"], eval_dataset=ds["validation"], processing_class=tok, data_collator=DataCollatorWithPadding(tok), compute_metrics=metrics)
     if gpu: torch.cuda.synchronize()
     setup_seconds = time.perf_counter() - setup
