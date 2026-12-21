@@ -5,7 +5,7 @@
 
 Support-query routing experiments comparing full fine-tuning, LoRA, QLoRA and residual bottleneck adapters on Qwen2.5-0.5B and 1.5B. The suite sweeps ranks 4, 8, 16, 32 and 64 for both low-rank methods.
 
-**Status: research prototype.** Twelve dependency-free tests passed locally. One tiny Qwen2.5-0.5B rank-4 LoRA bf16 CUDA smoke completed (51 train, 49 validation, 50 test rows). This checks a single path, not comparative performance. A saved adapter was reloaded for one prediction. Other arms and quantization remain unvalidated. No accuracy, time or VRAM results are claimed. Run a smoke experiment and review before relying on this code.
+**Status: research prototype.** Twelve dependency-free tests passed locally. One tiny Qwen2.5-0.5B rank-4 LoRA bf16 CUDA smoke completed (51 train, 49 validation, 50 test rows). This checks a single path, not comparative performance. A saved adapter was reloaded for one prediction. A tiny rank-4 QLoRA smoke and one reload prediction also completed on the same subset. Full and adapter arms remain unvalidated. No accuracy, time or VRAM results are claimed. Run a smoke experiment and review before relying on this code.
 
 See [validation record](docs/validation.md) for scope and remaining checks.
 
