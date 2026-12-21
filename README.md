@@ -1,5 +1,8 @@
 # A2 PEFT Laboratory
 
+![Experimental workflow: data, adaptation and measurement](assets/workflow.svg)
+
+
 Support-query routing experiments comparing full fine-tuning, LoRA, QLoRA and residual bottleneck adapters on Qwen2.5-0.5B and 1.5B. The suite sweeps ranks 4, 8, 16, 32 and 64 for both low-rank methods.
 
 **Status: research prototype.** Python syntax and nine dependency-free split/config tests passed locally. Training, CUDA, quantization and checkpoint reload were not validated here. No accuracy, time or VRAM results are claimed. Run a smoke experiment and review before relying on this code.
@@ -49,3 +52,18 @@ src/peft_lab contains configuration, split, modeling, runner, inference and CLI.
 Dataset and model licenses and governance remain with their providers.
 
 Author: Rameshwor Poudel
+
+## Measured figures
+
+After collecting completed runs, install the plot extra and render observed trade-offs:
+
+    python -m pip install -e ".[plot]"
+    python scripts/plot_results.py comparison.csv --out figures/tradeoffs
+
+The script writes SVG and PNG, separating model, split fingerprint and GPU. Each point is one run; rank labels apply to LoRA and QLoRA. Empty CUDA panels indicate missing measurements, not zero use. Matching split alone does not ensure comparable precision, revisions or training conditions; inspect each config. Repeat seeds and report uncertainty before drawing conclusions. No sample metrics are shipped as evidence.
+
+## Research desk
+
+Open dashboard/index.html in a modern browser; no server or UI build step is needed. Use Open comparison CSV to load the output of peft-lab collect locally. Filter by model or method and inspect macro F1, training time and peak CUDA reserved memory. The browser does not upload the file. Empty values are not measurements.
+
+Compare runs only when data split, model revision, precision and training conditions match. The dashboard is an explorer, not a statistical analysis or a substitute for repeated seeds. CSV loading and filtering were checked with a temporary synthetic fixture; it is not evidence of performance.

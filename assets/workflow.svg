@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-labelledby="title desc">
+<title id="title">PEFT Laboratory experimental workflow</title>
+<desc id="desc">A controlled pipeline from support intent data to model adaptation and comparable measurements.</desc>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0b1730"/><stop offset="1" stop-color="#142c49"/></linearGradient><linearGradient id="line"><stop stop-color="#38d5c4"/><stop offset="1" stop-color="#779dff"/></linearGradient></defs>
+<rect width="1200" height="560" rx="24" fill="url(#bg)"/>
+<g font-family="Segoe UI,Arial,sans-serif">
+<text x="62" y="62" font-size="15" font-weight="700" letter-spacing="3" fill="#4bdfcf">A2 / RESEARCH WORKFLOW</text>
+<text x="62" y="108" font-size="36" font-weight="700" fill="#f4f8ff">One task. Controlled adaptation.</text>
+<text x="62" y="140" font-size="18" fill="#aec4d9">A reproducible path from support-intent data to efficiency and quality evidence</text>
+<path d="M349 286h40m340 0h40" stroke="url(#line)" stroke-width="4"/><path d="M379 279l10 7-10 7m380-14l10 7-10 7" fill="none" stroke="#6cbde8" stroke-width="3"/>
+<g fill="#142942" stroke="#315270" stroke-width="1.5"><rect x="62" y="185" width="287" height="198" rx="16"/><rect x="389" y="185" width="340" height="198" rx="16"/><rect x="769" y="185" width="369" height="198" rx="16"/></g>
+<g font-size="13" font-weight="700" letter-spacing="2" fill="#4bdfcf"><text x="86" y="218">01 / DATA</text><text x="413" y="218">02 / ADAPT</text><text x="793" y="218">03 / MEASURE</text></g>
+<g font-size="22" font-weight="700" fill="#f4f8ff"><text x="86" y="258">Support intents</text><text x="413" y="258">Experiment matrix</text><text x="793" y="258">Comparable runs</text></g>
+<g font-size="16" fill="#b8cbdc"><text x="86" y="294">Deduplicate &amp; split</text><text x="86" y="322">Stratified train / val / test</text><text x="86" y="350">Shared task and labels</text><text x="413" y="294">Qwen2.5 0.5B / 1.5B</text><text x="413" y="322">Full, LoRA r=4–64, QLoRA</text><text x="413" y="350">Adapter baseline</text><text x="793" y="294">Accuracy &amp; macro F1</text><text x="793" y="322">Time, trainable parameters</text><text x="793" y="350">CUDA peak memory</text></g>
+<rect x="62" y="423" width="1076" height="76" rx="14" fill="#0a1b2c" stroke="#294c65"/>
+<text x="88" y="454" font-size="14" font-weight="700" letter-spacing="1.5" fill="#4bdfcf">RESEARCH DISCIPLINE</text><text x="88" y="480" font-size="16" fill="#c4d5e2">Match splits &amp; conditions  •  Track revisions &amp; seeds  •  Report limitations  •  Never substitute a smoke test for a benchmark</text>
+</g></svg>

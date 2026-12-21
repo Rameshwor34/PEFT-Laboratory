@@ -10,6 +10,7 @@ requires-python = ">=3.10"
 dependencies = ["torch>=2.5", "transformers>=4.48,<5", "peft>=0.14,<1", "accelerate>=1,<2", "datasets>=3,<4", "PyYAML>=6,<7", "numpy>=1.26", "scikit-learn>=1.4", "safetensors>=0.4"]
 
 [project.optional-dependencies]
+plot = ["matplotlib>=3.8"]
 quant = ["bitsandbytes>=0.45"]
 dev = ["pytest>=8", "ruff>=0.9"]
 
