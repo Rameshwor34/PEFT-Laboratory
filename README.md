@@ -1,0 +1,51 @@
+# A2 PEFT Laboratory
+
+Support-query routing experiments comparing full fine-tuning, LoRA, QLoRA and residual bottleneck adapters on Qwen2.5-0.5B and 1.5B. The suite sweeps ranks 4, 8, 16, 32 and 64 for both low-rank methods.
+
+**Status: research prototype.** Python syntax and nine dependency-free split/config tests passed locally. Training, CUDA, quantization and checkpoint reload were not validated here. No accuracy, time or VRAM results are claimed. Run a smoke experiment and review before relying on this code.
+
+## Design
+
+The default Bitext customer-support dataset uses instruction as query and category as label. Identical normalized queries stay together; conflicting labels fail. Groups are stratified by category into approximately 80/10/10 train/validation/test with a deterministic seed and hashed manifest. Fractions refer to unique groups, not necessarily rows.
+
+Full training updates all weights. LoRA updates q_proj and v_proj plus a sequence classification head. QLoRA uses NF4 double quantization with the same targets and head. This targeted variant is not an exact reproduction of all-linear QLoRA. Alpha is twice rank in the suite. The custom adapter arm freezes the base and adds residual GELU bottlenecks after each decoder block plus a trainable head; the up projection starts at zero.
+
+The same seed, length, batch and precision are used across arms. Full training has a smaller starting learning rate. These are starting points, not tuned optima. Tune on validation only and record changes. Suite test scores are exploratory; reserve an untouched external holdout for final selection.
+
+## Setup and usage
+
+Python 3.10+ is required. Create an isolated environment, then install an official PyTorch build matching your GPU using https://pytorch.org/get-started/locally/. Install this package with the quant and dev extras from the Python package index. Model and dataset downloads require network and storage.
+
+    python -m venv .venv
+    .\.venv\Scripts\Activate.ps1
+    python -m pip install -e ".[quant,dev]"
+    python -m unittest discover -s tests -v
+    peft-lab suite configs/a2-suite.yaml --dry-run
+    peft-lab run configs/smoke.yaml
+    peft-lab suite configs/a2-suite.yaml
+    peft-lab collect runs comparison.csv
+    python -m peft_lab.predict runs/<run-id> "Where is my order?"
+
+The smoke config uses one epoch on the full dataset. QLoRA requires a supported CUDA device and bitsandbytes build. BF16 needs hardware support; use fp32 on CPU or fp16 on supported CUDA. Full fine-tuning and 1.5B arms may exceed 8 GB. Reduce microbatch/length or use larger hardware, recording all deviations. A suite is expensive; inspect the dry run first.
+
+## Outputs and interpretation
+
+Each run gets a unique directory under runs: config.json, status.json, labels.json, hashed split_manifest.json, results.json and model/. Failed runs record an error and traceback. The suite uses separate processes and continues after failures; collect includes only completed results. Full checkpoints use Hugging Face serialization; PEFT checkpoints store adapters and head; the custom checkpoint stores bottlenecks and head. Non-full arms need the original base for reload. Treat checkpoints as trusted inputs only.
+
+Results include accuracy, macro F1, per-class report, confusion matrix, trainable/total counts, package versions, dataset and split fingerprints, requested revisions, resolved model commit if available, device, setup and training time and CUDA peak allocated/reserved bytes. Training time includes epoch validation but excludes dataset loading, final test and saving. CUDA peaks begin before model construction and end after training. They are PyTorch allocator figures, not total board memory or other processes. Packed quantized parameter counts need care. CPU memory is not measured. Hardware, precision, length, batch, cache and competing processes affect comparisons.
+
+Defaults use mutable main revisions. Replace model_revision and dataset_revision with immutable upstream commits for publishable work; save environment lockfiles, source commit and hardware/driver details. Compare matching split fingerprints and conditions. Repeat across seeds, report variability and uncertainty, and tune on validation. Scores are not calibrated confidence. Near-duplicates beyond exact normalized text may leak; consider semantic deduplication and deployment-shift evaluation.
+
+## Layout and references
+
+src/peft_lab contains configuration, split, modeling, runner, inference and CLI. configs contains the single-run and 24-arm suite. tests cover split and validation only, not third-party training.
+
+- Dataset: https://huggingface.co/datasets/bitext/Bitext-customer-support-llm-chatbot-training-dataset
+- LoRA: https://arxiv.org/abs/2106.09685
+- QLoRA: https://arxiv.org/abs/2305.14314
+- PEFT: https://huggingface.co/docs/peft
+- Models: https://huggingface.co/Qwen/Qwen2.5-0.5B and https://huggingface.co/Qwen/Qwen2.5-1.5B
+
+Dataset and model licenses and governance remain with their providers.
+
+Author: Rameshwor Poudel

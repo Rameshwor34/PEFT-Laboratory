@@ -1,0 +1,8 @@
+model: Qwen/Qwen2.5-0.5B
+method: lora
+rank: 4
+alpha: 8
+epochs: 1
+batch_size: 1
+gradient_accumulation: 4
+precision: bf16

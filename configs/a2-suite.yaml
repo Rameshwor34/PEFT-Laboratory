@@ -1,0 +1,42 @@
+base:
+  dataset: bitext/Bitext-customer-support-llm-chatbot-training-dataset
+  dataset_revision: main
+  model_revision: main
+  seed: 42
+  max_length: 256
+  epochs: 3
+  batch_size: 2
+  gradient_accumulation: 8
+  precision: bf16
+  learning_rate: 0.0002
+  weight_decay: 0.01
+  warmup_ratio: 0.06
+  target_modules: [q_proj, v_proj]
+  dropout: 0.05
+  bottleneck: 64
+  output_root: runs
+experiments:
+  - {model: Qwen/Qwen2.5-0.5B, method: full, learning_rate: 0.00002}
+  - {model: Qwen/Qwen2.5-0.5B, method: lora, rank: 4, alpha: 8}
+  - {model: Qwen/Qwen2.5-0.5B, method: lora, rank: 8, alpha: 16}
+  - {model: Qwen/Qwen2.5-0.5B, method: lora, rank: 16, alpha: 32}
+  - {model: Qwen/Qwen2.5-0.5B, method: lora, rank: 32, alpha: 64}
+  - {model: Qwen/Qwen2.5-0.5B, method: lora, rank: 64, alpha: 128}
+  - {model: Qwen/Qwen2.5-0.5B, method: qlora, rank: 4, alpha: 8}
+  - {model: Qwen/Qwen2.5-0.5B, method: qlora, rank: 8, alpha: 16}
+  - {model: Qwen/Qwen2.5-0.5B, method: qlora, rank: 16, alpha: 32}
+  - {model: Qwen/Qwen2.5-0.5B, method: qlora, rank: 32, alpha: 64}
+  - {model: Qwen/Qwen2.5-0.5B, method: qlora, rank: 64, alpha: 128}
+  - {model: Qwen/Qwen2.5-0.5B, method: adapter}
+  - {model: Qwen/Qwen2.5-1.5B, method: full, learning_rate: 0.00002}
+  - {model: Qwen/Qwen2.5-1.5B, method: lora, rank: 4, alpha: 8}
+  - {model: Qwen/Qwen2.5-1.5B, method: lora, rank: 8, alpha: 16}
+  - {model: Qwen/Qwen2.5-1.5B, method: lora, rank: 16, alpha: 32}
+  - {model: Qwen/Qwen2.5-1.5B, method: lora, rank: 32, alpha: 64}
+  - {model: Qwen/Qwen2.5-1.5B, method: lora, rank: 64, alpha: 128}
+  - {model: Qwen/Qwen2.5-1.5B, method: qlora, rank: 4, alpha: 8}
+  - {model: Qwen/Qwen2.5-1.5B, method: qlora, rank: 8, alpha: 16}
+  - {model: Qwen/Qwen2.5-1.5B, method: qlora, rank: 16, alpha: 32}
+  - {model: Qwen/Qwen2.5-1.5B, method: qlora, rank: 32, alpha: 64}
+  - {model: Qwen/Qwen2.5-1.5B, method: qlora, rank: 64, alpha: 128}
+  - {model: Qwen/Qwen2.5-1.5B, method: adapter}
