@@ -67,3 +67,7 @@ The script writes SVG and PNG, separating model, split fingerprint and GPU. Each
 Open dashboard/index.html in a modern browser; no server or UI build step is needed. Use Open comparison CSV to load the output of peft-lab collect locally. Filter by model or method and inspect macro F1, training time and peak CUDA reserved memory. The browser does not upload the file. Empty values are not measurements.
 
 Compare runs only when data split, model revision, precision and training conditions match. The dashboard is an explorer, not a statistical analysis or a substitute for repeated seeds. CSV loading and filtering were checked with a temporary synthetic fixture; it is not evidence of performance.
+
+## Core checks
+
+GitHub Actions runs dependency-free split and configuration tests on Python 3.10-3.12, compiles Python sources, and checks the dashboard JavaScript syntax. These checks do not train a model or validate GPU and checkpoint behavior.
