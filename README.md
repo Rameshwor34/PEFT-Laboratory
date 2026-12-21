@@ -71,3 +71,5 @@ Compare runs only when data split, model revision, precision and training condit
 ## Core checks
 
 GitHub Actions runs dependency-free split and configuration tests on Python 3.10-3.12, compiles Python sources, and checks the dashboard JavaScript syntax. These checks do not train a model or validate GPU and checkpoint behavior.
+
+For the proposed design, measurement definitions and interpretation limits, see [Research protocol](docs/research-protocol.md).
