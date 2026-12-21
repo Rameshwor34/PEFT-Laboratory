@@ -1,0 +1,14 @@
+# Validation record
+
+## Diagnostic smoke - 2026-12-21
+
+- Windows, Python 3.12.10, RTX 5060 Laptop GPU; torch 2.11.0+cu128, transformers 4.57.6, PEFT 0.22.0, datasets 3.6.0 and accelerate 1.16.0.
+- Qwen2.5-0.5B loaded from a local directory, Bitext support queries, LoRA rank 4, bf16, one epoch. The group-limited split contained 51 train, 49 validation and 50 test rows.
+- Training, evaluation, adapter save and a single prediction after reload completed. The classifier head warning is expected when initializing a sequence classifier from the base model; the saved head is part of the adapter checkpoint.
+- This is an integration check, not a comparative result. The tiny subset, single seed and unpinned local snapshot cannot support quality or efficiency claims. No generated run artifacts are published.
+
+## Remaining validation
+
+- Pin model and dataset revisions; compare paired complete splits across methods and seeds. Record failures and hardware conditions.
+- Validate full fine-tuning, bottleneck adapters, QLoRA and the 1.5B model independently. Check checkpoint parity on a held-out batch, not just one successful prediction.
+- Report accuracy and macro-F1 alongside training time and peak allocated/reserved CUDA memory, with uncertainty and a clear measurement protocol.

@@ -54,7 +54,7 @@ def execute(cfg, out):
         raise ValueError("At least two categories are required")
     dump(out / "split_manifest.json", manifest)
     dump(out / "labels.json", labels)
-    tok = AutoTokenizer.from_pretrained(cfg["model"], revision=cfg["model_revision"])
+    tok = AutoTokenizer.from_pretrained(cfg.get("model_source") or cfg["model"], revision=cfg["model_revision"])
     if tok.pad_token is None:
         tok.pad_token = tok.eos_token
     ids = {label: i for i, label in enumerate(labels)}

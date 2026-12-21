@@ -5,7 +5,9 @@
 
 Support-query routing experiments comparing full fine-tuning, LoRA, QLoRA and residual bottleneck adapters on Qwen2.5-0.5B and 1.5B. The suite sweeps ranks 4, 8, 16, 32 and 64 for both low-rank methods.
 
-**Status: research prototype.** Python syntax and eleven dependency-free split/config tests passed locally. Training, CUDA, quantization and checkpoint reload were not validated here. No accuracy, time or VRAM results are claimed. Run a smoke experiment and review before relying on this code.
+**Status: research prototype.** Twelve dependency-free tests passed locally. One tiny Qwen2.5-0.5B rank-4 LoRA bf16 CUDA smoke completed (51 train, 49 validation, 50 test rows). This checks a single path, not comparative performance. A saved adapter was reloaded for one prediction. Other arms and quantization remain unvalidated. No accuracy, time or VRAM results are claimed. Run a smoke experiment and review before relying on this code.
+
+See [validation record](docs/validation.md) for scope and remaining checks.
 
 ## Design
 
@@ -77,3 +79,7 @@ For the proposed design, measurement definitions and interpretation limits, see 
 ## Static showcase
 
 Open `index.html` locally, or serve this repository root with any static host. For GitHub Pages, select the `main` branch and `/ (root)` in Settings > Pages; no build step, secrets, or backend are required. The research desk at `dashboard/index.html` reads a chosen CSV in the browser and does not upload it. The rank explorer is an analytic illustration for one square projection, not an empirical result or VRAM estimate. Only publish measured artifacts after validating their provenance.
+
+## Local model source
+
+An optional YAML `model_source` may point to an existing local snapshot directory. The `model` identifier remains the declared base model; the tool does not verify that local weights match it. A Hub revision does not pin local files. Record the snapshot hash separately, preserve the directory for reload, and review paths before sharing run artifacts.

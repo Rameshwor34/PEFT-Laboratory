@@ -22,7 +22,7 @@ def load(run_dir):
                 raise RuntimeError("QLoRA inference requires supported CUDA")
             dtype = {"bf16": torch.bfloat16, "fp16": torch.float16, "fp32": torch.float32}[cfg["precision"]]
             kwargs = {"quantization_config": BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_use_double_quant=True, bnb_4bit_compute_dtype=dtype), "device_map": {"": 0}}
-        model = AutoModelForSequenceClassification.from_pretrained(cfg["model"], revision=cfg["model_revision"], num_labels=len(labels), id2label={i: x for i, x in enumerate(labels)}, label2id={x: i for i, x in enumerate(labels)}, **kwargs)
+        model = AutoModelForSequenceClassification.from_pretrained(cfg.get("model_source") or cfg["model"], revision=cfg["model_revision"], num_labels=len(labels), id2label={i: x for i, x in enumerate(labels)}, label2id={x: i for i, x in enumerate(labels)}, **kwargs)
         model.config.pad_token_id = tok.pad_token_id
         if cfg["method"] == "adapter":
             attach_adapters(model, cfg["bottleneck"])

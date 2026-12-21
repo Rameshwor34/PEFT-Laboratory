@@ -5,7 +5,7 @@ import yaml
 DEFAULTS = {"dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset", "dataset_revision": "main", "model_revision": "main", "seed": 42, "max_length": 256, "learning_rate": 0.0002, "epochs": 3, "batch_size": 2, "gradient_accumulation": 8, "weight_decay": 0.01, "warmup_ratio": 0.06, "precision": "bf16", "rank": 16, "alpha": 32, "dropout": 0.05, "bottleneck": 64, "target_modules": ["q_proj", "v_proj"], "output_root": "runs"}
 ALLOWED = set(DEFAULTS) | {"model", "method", "name"}
 
-ALLOWED.add('limit_per_label')
+ALLOWED.update({'limit_per_label', 'model_source'})
 
 def validate(raw):
     if not isinstance(raw, dict):
@@ -16,6 +16,9 @@ def validate(raw):
     cfg = {**DEFAULTS, **raw}
     if cfg.get("model") not in ("Qwen/Qwen2.5-0.5B", "Qwen/Qwen2.5-1.5B"):
         raise ValueError("model must be a specified Qwen2.5 base model")
+    source = cfg.get("model_source")
+    if source is not None and (not isinstance(source, str) or not Path(source).is_dir()):
+        raise ValueError("model_source must be an existing local directory")
     if cfg.get("method") not in ("full", "lora", "qlora", "adapter"):
         raise ValueError("method must be full, lora, qlora, or adapter")
     if cfg["rank"] not in (4, 8, 16, 32, 64):
